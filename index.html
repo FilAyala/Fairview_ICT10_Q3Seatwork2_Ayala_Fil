@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Homepage</title>
+        <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" />
+        <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </head>
+
+<body>
+
+<style>
+    body {
+        background-color: white;
+        font-family: Arial, sans-serif;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .form-box {
+        background: white;
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 30px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        text-align: center;
+        color: black;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        margin-top: 20px;
+        color: black;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    #output {
+        margin-top: 25px;
+        text-align: center;
+    }
+</style>
+
+<py-config>
+    [[fetch]] 
+    files = ["main.py"]
+</py-config>
+<script type="py" src="main.py"></script>
+
+<div id="form-box" class="form-check form-check-inline">
+    <h1>Sign up for the intramurals!</h1>
+    <br><br>
+    <h2>Are you done with the online registration?</h2>
+        <input type="radio" id="yesforintrams" value="signed" class="form-check-input" name="registration">
+            <label for="yesforintrams">yes</label>
+        <input type="radio" id="noforintrams" value="not_signed">
+            <label for="noforintrams">no</label>
+    <br><br>
+    <h2>Do you have medical clearance from the clinic?</h2>
+        <input type="radio" id="yesforintramurals" value="allowed" class="form-check-input" name="clearance">
+            <label for="yesforintramurals">yes</label>
+        <input type="radio" id="noforintramurals" value="not_allowed">
+            <label for="noforintramurals">no</label>
+    <br><br>
+    <h2>What is your grade and section</h2>
+    <label for="Grade_Level">Grade Level:</label>
+        <select id="Grade_Level" value="Grade_Level">
+            <option id="none" value="none">Select your grade level!</option>
+            <option id="7" value="7">7</option>
+            <option id="8" value="8">8</option>
+            <option id="9" value="9">9</option>
+            <option id="10" value="10">10</option>
+        </select>
+    <label for="Sections">Section:</label>
+        <select id="Sections" value="Sections">
+            <option id="no" value="no">Select your section!</option>
+            <option id="E" value="E">Emerald</option>
+            <option id="R" value="R">Ruby</option>
+            <option id="S" value="S">Sapphire</option>
+            <option id="T" value="T">Topaz</option>
+            <option id="J" value="J">Jade</option>
+        </select>
+    <br><br>    
+<button class="btn btn-dark" type="button" py-click="Give_team">Sign up!</button>
+<br>
+<div id="output">
+<button class="btn btn-light" type="button" id="output" value="output"></button>
+</div>
+</div>
+    <py-script src="main.py"></py-script>
+
+</body>
+</html>
